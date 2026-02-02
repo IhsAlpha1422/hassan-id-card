@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ID Card - Hassan Rfissa Junior</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #e8f5e9 0%, #b2dfdb 50%, #80cbc4 100%);
+            font-family: 'Quicksand', sans-serif;
+            padding: 20px;
+        }
+
+        .hint {
+            margin-bottom: 16px;
+            color: #00695c;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            opacity: 0.8;
+            animation: fadeInOut 3s ease-in-out infinite;
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* === FLIP CARD CONTAINER === */
+        .card-scene {
+            perspective: 1200px;
+            width: 400px;
+            height: 620px;
+        }
+
+        .card-flipper {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transition: transform 0.8s cubic-bezier(0.4, 0.0, 0.2, 1);
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .card-flipper.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 24px;
+            overflow: hidden;
+        }
+
+        .card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* === 3D TILT HOVER === */
+        .card-flipper:not(.flipped):hover {
+            transition: transform 0.2s ease-out;
+        }
+
+        /* === FRONT SIDE === */
+        .id-card {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #ffffff 0%, #f5fffe 100%);
+            border-radius: 24px;
+            box-shadow:
+                0 20px 60px rgba(0, 128, 128, 0.15),
+                0 8px 20px rgba(0, 128, 128, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Holographic shimmer overlay */
+        .id-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(
+                105deg,
+                transparent 30%,
+                rgba(255, 255, 255, 0) 40%,
+                rgba(255, 255, 255, 0.3) 50%,
+                rgba(200, 255, 240, 0.2) 55%,
+                rgba(255, 220, 255, 0.15) 60%,
+                rgba(255, 255, 255, 0) 70%,
+                transparent 80%
+            );
+            z-index: 10;
+            pointer-events: none;
+            animation: shimmer 4s ease-in-out infinite;
+            border-radius: 24px;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            50% { left: 150%; }
+            100% { left: 150%; }
+        }
+
+        .id-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #26a69a, #4db6ac, #80cbc4, #4db6ac, #26a69a);
+            z-index: 2;
+        }
+
+        /* Watermark */
+        .watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-25deg);
+            font-size: 160px;
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 1;
+            user-select: none;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #00897b 0%, #26a69a 100%);
+            padding: 14px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .header::after {
+            content: '\1F422';
+            position: absolute;
+            font-size: 80px;
+            opacity: 0.1;
+            right: -15px;
+            top: -10px;
+        }
+
+        .header h1 {
+            font-family: 'Fredoka', sans-serif;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header .subtitle {
+            color: rgba(255,255,255,0.9);
+            font-size: 0.7rem;
+            margin-top: 2px;
+            letter-spacing: 1px;
+        }
+
+        .photo-section {
+            display: flex;
+            justify-content: center;
+            padding: 16px 20px 8px;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .photo-frame {
+            width: 110px;
+            height: 110px;
+            border-radius: 16px;
+            padding: 4px;
+            background: linear-gradient(135deg, #26a69a, #80cbc4, #26a69a);
+            box-shadow:
+                0 6px 20px rgba(38, 166, 154, 0.3),
+                inset 0 0 0 2px rgba(255,255,255,0.5);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .photo {
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 3px solid white;
+        }
+
+        .info-section {
+            padding: 8px 20px 10px;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .name {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .name h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.4rem;
+            color: #00695c;
+            font-weight: 700;
+            margin-bottom: 1px;
+        }
+
+        .name .nickname {
+            font-size: 0.8rem;
+            color: #26a69a;
+            font-weight: 500;
+            font-style: italic;
+        }
+
+        .details {
+            background: linear-gradient(135deg, #e0f2f1 0%, #f1f8f7 100%);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+        }
+
+        .detail-row {
+            display: flex;
+            margin-bottom: 6px;
+            align-items: flex-start;
+        }
+
+        .detail-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .detail-label {
+            font-size: 0.62rem;
+            color: #00897b;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            width: 80px;
+            flex-shrink: 0;
+            padding-top: 2px;
+        }
+
+        .detail-value {
+            font-size: 0.8rem;
+            color: #37474f;
+            font-weight: 500;
+            flex: 1;
+        }
+
+        /* Skills / Traits */
+        .skills-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 10px;
+            justify-content: center;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, #e0f7fa, #b2ebf2);
+            color: #00695c;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            border: 1px solid rgba(0, 105, 92, 0.15);
+        }
+
+        /* Signature */
+        .signature-section {
+            text-align: center;
+            margin-bottom: 6px;
+        }
+
+        .signature-label {
+            font-size: 0.55rem;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 2px;
+        }
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.4rem;
+            color: #00695c;
+            font-weight: 700;
+        }
+
+        .signature-line {
+            width: 140px;
+            height: 1px;
+            background: #ccc;
+            margin: 0 auto;
+        }
+
+        /* Barcode */
+        .barcode-section {
+            text-align: center;
+            padding: 4px 0 2px;
+            flex-shrink: 0;
+        }
+
+        .barcode {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 1px;
+            height: 30px;
+            margin-bottom: 2px;
+        }
+
+        .barcode .bar {
+            background: #1a1a1a;
+            width: 2px;
+        }
+
+        .barcode-number {
+            font-size: 0.55rem;
+            color: #666;
+            letter-spacing: 3px;
+            font-family: monospace;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #004d40 0%, #00695c 100%);
+            padding: 8px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .id-number {
+            font-size: 0.65rem;
+            color: rgba(255,255,255,0.8);
+            letter-spacing: 1px;
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            background: #69f0ae;
+            border-radius: 50%;
+            animation: blink 2s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .status-text {
+            font-size: 0.65rem;
+            color: #69f0ae;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .shell-pattern {
+            position: absolute;
+            opacity: 0.06;
+            font-size: 20px;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .shell-1 { top: 75px; left: 12px; }
+        .shell-2 { top: 200px; right: 12px; }
+        .shell-3 { bottom: 100px; left: 16px; }
+
+        /* === BACK SIDE === */
+        .id-card-back {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #004d40 0%, #00897b 50%, #00695c 100%);
+            border-radius: 24px;
+            box-shadow:
+                0 20px 60px rgba(0, 128, 128, 0.15),
+                0 8px 20px rgba(0, 128, 128, 0.1);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Back holographic shimmer */
+        .id-card-back::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(
+                105deg,
+                transparent 30%,
+                rgba(255, 255, 255, 0) 40%,
+                rgba(255, 255, 255, 0.15) 50%,
+                rgba(200, 255, 240, 0.1) 55%,
+                rgba(255, 255, 255, 0) 70%,
+                transparent 80%
+            );
+            z-index: 10;
+            pointer-events: none;
+            animation: shimmer 4s ease-in-out infinite;
+            border-radius: 24px;
+        }
+
+        .back-watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-25deg);
+            font-size: 200px;
+            opacity: 0.04;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .magnetic-strip {
+            width: 100%;
+            height: 45px;
+            background: linear-gradient(180deg, #1a1a1a, #333, #1a1a1a);
+            margin-top: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .back-content {
+            padding: 20px 25px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .back-section-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.7rem;
+            color: #80cbc4;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 4px;
+        }
+
+        .story-box {
+            background: rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 14px;
+            border-left: 3px solid #ffb74d;
+        }
+
+        .story-box .story-emoji {
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+
+        .story-box p {
+            font-size: 0.82rem;
+            color: rgba(255,255,255,0.9);
+            line-height: 1.5;
+            font-style: italic;
+        }
+
+        .about-box {
+            background: rgba(255,255,255,0.06);
+            border-radius: 12px;
+            padding: 14px;
+            border-left: 3px solid #64b5f6;
+        }
+
+        .about-box p {
+            font-size: 0.78rem;
+            color: rgba(255,255,255,0.85);
+            line-height: 1.55;
+        }
+
+        .fun-facts {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .fun-fact {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .fun-fact-icon {
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .qr-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 25px 20px;
+        }
+
+        /* CSS-only QR code pattern */
+        .qr-code {
+            width: 70px;
+            height: 70px;
+            background: white;
+            border-radius: 6px;
+            padding: 4px;
+            display: grid;
+            grid-template-columns: repeat(9, 1fr);
+            grid-template-rows: repeat(9, 1fr);
+            gap: 0;
+        }
+
+        .qr-code .qr-cell {
+            background: white;
+        }
+
+        .qr-code .qr-cell.dark {
+            background: #1a1a1a;
+        }
+
+        .qr-disclaimer {
+            font-size: 0.6rem;
+            color: rgba(255,255,255,0.5);
+            max-width: 180px;
+            line-height: 1.4;
+            text-align: right;
+        }
+
+        .back-footer {
+            background: rgba(0,0,0,0.2);
+            padding: 10px 25px;
+            text-align: center;
+            font-size: 0.6rem;
+            color: rgba(255,255,255,0.5);
+            letter-spacing: 1px;
+        }
+
+        /* === PRINT BUTTON === */
+        .print-btn {
+            margin-top: 20px;
+            padding: 10px 28px;
+            background: linear-gradient(135deg, #00897b, #26a69a);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 128, 128, 0.3);
+            transition: all 0.2s ease;
+        }
+
+        .print-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 128, 128, 0.4);
+        }
+
+        .print-btn:active {
+            transform: translateY(0);
+        }
+
+        /* === MOBILE RESPONSIVE === */
+        @media (max-width: 440px) {
+            body {
+                padding: 12px;
+            }
+
+            .hint {
+                font-size: 0.75rem;
+                margin-bottom: 10px;
+            }
+
+            .card-scene {
+                width: 100%;
+                max-width: 360px;
+                height: auto;
+                aspect-ratio: 0.645;
+            }
+
+            .header {
+                padding: 10px 16px;
+            }
+
+            .header h1 {
+                font-size: 0.85rem;
+                letter-spacing: 2px;
+            }
+
+            .header .subtitle {
+                font-size: 0.6rem;
+            }
+
+            .photo-section {
+                padding: 12px 16px 6px;
+            }
+
+            .photo-frame {
+                width: 90px;
+                height: 90px;
+                border-radius: 12px;
+                padding: 3px;
+            }
+
+            .photo {
+                border-radius: 9px;
+                border-width: 2px;
+            }
+
+            .info-section {
+                padding: 6px 14px 8px;
+            }
+
+            .name h2 {
+                font-size: 1.15rem;
+            }
+
+            .name .nickname {
+                font-size: 0.7rem;
+            }
+
+            .name {
+                margin-bottom: 6px;
+            }
+
+            .details {
+                padding: 8px 10px;
+                margin-bottom: 6px;
+                border-radius: 10px;
+            }
+
+            .detail-row {
+                margin-bottom: 4px;
+            }
+
+            .detail-label {
+                font-size: 0.55rem;
+                width: 65px;
+            }
+
+            .detail-value {
+                font-size: 0.7rem;
+            }
+
+            .skills-section {
+                gap: 4px;
+                margin-bottom: 6px;
+            }
+
+            .skill-tag {
+                font-size: 0.55rem;
+                padding: 3px 7px;
+            }
+
+            .signature-section {
+                margin-bottom: 4px;
+            }
+
+            .signature-label {
+                font-size: 0.5rem;
+            }
+
+            .signature {
+                font-size: 1.1rem;
+            }
+
+            .signature-line {
+                width: 100px;
+            }
+
+            .barcode-section {
+                padding: 2px 0;
+            }
+
+            .barcode {
+                height: 22px;
+            }
+
+            .barcode .bar {
+                width: 1.5px;
+            }
+
+            .barcode-number {
+                font-size: 0.45rem;
+                letter-spacing: 2px;
+            }
+
+            .footer {
+                padding: 6px 14px;
+            }
+
+            .id-number {
+                font-size: 0.55rem;
+            }
+
+            .status-text {
+                font-size: 0.55rem;
+            }
+
+            .status-dot {
+                width: 6px;
+                height: 6px;
+            }
+
+            /* Back side mobile */
+            .magnetic-strip {
+                height: 35px;
+                margin-top: 20px;
+            }
+
+            .back-content {
+                padding: 14px 16px;
+                gap: 10px;
+            }
+
+            .back-section-title {
+                font-size: 0.6rem;
+                letter-spacing: 1.5px;
+            }
+
+            .story-box, .about-box {
+                padding: 10px;
+                border-radius: 10px;
+            }
+
+            .story-box p {
+                font-size: 0.72rem;
+            }
+
+            .story-box .story-emoji {
+                font-size: 15px;
+            }
+
+            .about-box p {
+                font-size: 0.68rem;
+            }
+
+            .fun-fact {
+                font-size: 0.65rem;
+                gap: 6px;
+            }
+
+            .fun-fact-icon {
+                font-size: 12px;
+            }
+
+            .qr-section {
+                padding: 0 16px 14px;
+            }
+
+            .qr-code {
+                width: 55px;
+                height: 55px;
+            }
+
+            .qr-disclaimer {
+                font-size: 0.5rem;
+                max-width: 150px;
+            }
+
+            .back-footer {
+                padding: 8px 16px;
+                font-size: 0.5rem;
+            }
+
+            .print-btn {
+                font-size: 0.8rem;
+                padding: 8px 22px;
+                margin-top: 14px;
+            }
+        }
+
+        /* === PRINT STYLES === */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+                margin: 0;
+            }
+
+            .hint, .print-btn {
+                display: none !important;
+            }
+
+            .card-scene {
+                perspective: none;
+            }
+
+            .card-flipper {
+                transform-style: flat;
+                position: static;
+                width: auto;
+                height: auto;
+            }
+
+            .card-front, .card-back {
+                position: static;
+                backface-visibility: visible;
+                transform: none;
+                page-break-inside: avoid;
+                margin-bottom: 20px;
+            }
+
+            .card-back {
+                page-break-before: always;
+            }
+
+            .id-card::after,
+            .id-card-back::after {
+                display: none;
+            }
+
+            @keyframes shimmer { 0%, 100% { left: -100%; } }
+            @keyframes pulse { 0%, 100% { transform: none; } }
+            @keyframes blink { 0%, 100% { opacity: 1; } }
+        }
+    </style>
+</head>
+<body>
+    <div class="hint" id="hint">Click the card to flip it</div>
+
+    <div class="card-scene" id="cardScene">
+        <div class="card-flipper" id="cardFlipper">
+
+            <!-- ========== FRONT SIDE ========== -->
+            <div class="card-front">
+                <div class="id-card">
+                    <span class="watermark">&#x1F422;</span>
+                    <span class="shell-pattern shell-1">&#x1F422;</span>
+                    <span class="shell-pattern shell-2">&#x1F422;</span>
+                    <span class="shell-pattern shell-3">&#x1F422;</span>
+
+                    <div class="header">
+                        <h1>Official ID Card</h1>
+                        <div class="subtitle">Desk Companion Division</div>
+                    </div>
+
+                    <div class="photo-section">
+                        <div class="photo-frame">
+                            <img src="image.png" alt="Hassan Rfissa Junior" class="photo">
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <div class="name">
+                            <h2>Hassan Rfissa</h2>
+                            <div class="nickname">"Junior"</div>
+                        </div>
+
+                        <div class="details">
+                            <div class="detail-row">
+                                <span class="detail-label">Species</span>
+                                <span class="detail-value">Turtle (Adorable variety)</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Role</span>
+                                <span class="detail-value">Desk Assistant & Morale Officer</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Location</span>
+                                <span class="detail-value">Desktop Headquarters</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Height</span>
+                                <span class="detail-value">12 cm (pocket-sized!)</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Issued</span>
+                                <span class="detail-value">January 2024</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Expires</span>
+                                <span class="detail-value">Never (lifetime companion)</span>
+                            </div>
+                        </div>
+
+                        <div class="skills-section">
+                            <span class="skill-tag">Morale Booster</span>
+                            <span class="skill-tag">Silent Listener</span>
+                            <span class="skill-tag">Keyboard Guardian</span>
+                            <span class="skill-tag">Smile Expert</span>
+                        </div>
+
+                        <div class="signature-section">
+                            <div class="signature-label">Authorized Signature</div>
+                            <div class="signature-line"></div>
+                            <div class="signature">Hassan R. Jr.</div>
+                        </div>
+                    </div>
+
+                    <div class="barcode-section">
+                        <div class="barcode" id="barcode"></div>
+                        <div class="barcode-number">HRJ 2024 0001 TURTLE</div>
+                    </div>
+
+                    <div class="footer">
+                        <div class="id-number">ID: HRJ-2024-001</div>
+                        <div class="status">
+                            <div class="status-dot"></div>
+                            <span class="status-text">Active</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== BACK SIDE ========== -->
+            <div class="card-back">
+                <div class="id-card-back">
+                    <span class="back-watermark">&#x1F422;</span>
+
+                    <div class="magnetic-strip"></div>
+
+                    <div class="back-content">
+                        <div class="story-box">
+                            <div class="back-section-title">Origin Story</div>
+                            <div class="story-emoji">&#x1F49D;</div>
+                            <p>A precious gift from my wifey Ihsane, my love. Given with love and now standing guard over the keyboard with pride.</p>
+                        </div>
+
+                        <div class="about-box">
+                            <div class="back-section-title">About Hassan</div>
+                            <p>Hassan Rfissa Junior is the most cheerful desk companion you'll ever meet! With his bright blue eyes and ever-present smile, he brings joy to every workday. His green shell represents good luck and his sunny disposition reminds us to always keep smiling!</p>
+                        </div>
+
+                        <div>
+                            <div class="back-section-title">Fun Facts</div>
+                            <div class="fun-facts">
+                                <div class="fun-fact">
+                                    <span class="fun-fact-icon">&#x1F4BB;</span>
+                                    <span>Has supervised 1,000+ coding sessions</span>
+                                </div>
+                                <div class="fun-fact">
+                                    <span class="fun-fact-icon">&#x2615;</span>
+                                    <span>Favorite drink: imaginary green tea</span>
+                                </div>
+                                <div class="fun-fact">
+                                    <span class="fun-fact-icon">&#x1F3B5;</span>
+                                    <span>Enjoys lo-fi beats during work hours</span>
+                                </div>
+                                <div class="fun-fact">
+                                    <span class="fun-fact-icon">&#x1F31F;</span>
+                                    <span>Never called in sick. Not once.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="qr-section">
+                        <div class="qr-code" id="qrCode"></div>
+                        <div class="qr-disclaimer">This ID card is the sole property of Hassan Rfissa Junior and the Desk Companion Division. Unauthorized duplication is not cool.</div>
+                    </div>
+
+                    <div class="back-footer">
+                        DESK COMPANION DIVISION &bull; EST. 2024 &bull; ALL RIGHTS RESERVED
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <button class="print-btn" onclick="window.print()">Print ID Card</button>
+
+    <script>
+        // === Flip on click ===
+        const flipper = document.getElementById('cardFlipper');
+        let isFlipped = false;
+
+        flipper.addEventListener('click', () => {
+            isFlipped = !isFlipped;
+            flipper.style.transition = 'transform 0.8s cubic-bezier(0.4, 0.0, 0.2, 1)';
+            if (isFlipped) {
+                flipper.style.transform = 'rotateY(180deg)';
+            } else {
+                flipper.style.transform = 'rotateX(0) rotateY(0)';
+            }
+        });
+
+        // === Touch hint ===
+        const isTouchDevice = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+        if (isTouchDevice) {
+            document.getElementById('hint').textContent = 'Tap the card to flip it';
+        }
+
+        // === 3D Tilt on hover (desktop only) ===
+        const scene = document.getElementById('cardScene');
+        if (!isTouchDevice) {
+            scene.addEventListener('mousemove', (e) => {
+                if (isFlipped) return;
+                const rect = scene.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = ((y - centerY) / centerY) * -8;
+                const rotateY = ((x - centerX) / centerX) * 8;
+                flipper.style.transition = 'transform 0.1s ease-out';
+                flipper.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+
+            scene.addEventListener('mouseleave', () => {
+                if (!isFlipped) {
+                    flipper.style.transition = 'transform 0.5s ease-out';
+                    flipper.style.transform = 'rotateX(0) rotateY(0)';
+                }
+            });
+        }
+
+        // === Generate barcode ===
+        const barcodeEl = document.getElementById('barcode');
+        const barcodePattern = [3,1,2,1,3,2,1,1,2,3,1,2,1,1,3,2,1,3,1,1,2,1,3,1,2,2,1,3,1,2,1,1,3,2,1,2,3,1,1,2,1,3,2,1,1,3,2,1,3,1,2];
+        barcodePattern.forEach(h => {
+            const bar = document.createElement('div');
+            bar.className = 'bar';
+            bar.style.height = (h * 10) + 'px';
+            barcodeEl.appendChild(bar);
+        });
+
+        // === Generate QR code pattern ===
+        const qrEl = document.getElementById('qrCode');
+        const qrPattern = [
+            1,1,1,0,1,0,1,1,1,
+            1,0,1,0,0,0,1,0,1,
+            1,1,1,0,1,0,1,1,1,
+            0,0,0,0,1,0,0,0,0,
+            1,1,0,1,0,1,0,1,1,
+            0,0,0,0,1,0,0,0,0,
+            1,1,1,0,0,0,1,1,1,
+            1,0,1,0,1,0,1,0,1,
+            1,1,1,0,1,0,1,1,1
+        ];
+        qrPattern.forEach(v => {
+            const cell = document.createElement('div');
+            cell.className = 'qr-cell' + (v ? ' dark' : '');
+            qrEl.appendChild(cell);
+        });
+    </script>
+</body>
+</html>
